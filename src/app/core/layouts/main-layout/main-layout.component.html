@@ -1,0 +1,11 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen">
+  <router-outlet></router-outlet>
+</div>
+
+@if (cartService.isCartPopupOpen | async) {
+  <app-cart-popup
+    (closePopup)="cartService.closeCartPopup()">
+  </app-cart-popup>
+}
